@@ -7,39 +7,12 @@ from langgraph.config import get_stream_writer
 from langgraph.types import interrupt
 
 from app.agents.schemas import InsuranceAgentContext
-from app.infra.vectorstore import get_vectorstore
 from app.modules.insurance_plan.schemas import InsurancePlanCreate
 from app.modules.insurance_plan.service import InsurancePlanService
 from app.infra.database import AsyncSessionFactory
-from app.modules.knowledge.service import KnowledgeService
 from app.modules.product.models import Product
 from app.modules.product.service import ProductService
 
-@tool
-async def retrieve_docs(query: str) -> str:
-    """
-    检索保险知识库，获取与问题相关的条款片段。
-
-    当用户询问保险条款、保障责任、免责条款、理赔条件、投保规则、等待期、免赔额等
-    知识性内容时使用。回答必须依据检索到的原文，检索不到就如实说明，不要编造。
-
-    Args:
-        query: 用于检索的关键词或问题，尽量包含险种、条款名称等关键信息。
-    """
-    # 1.获取向量库单例（惰性初始化，首次调用时才建立连接）
-    vectorstore = get_vectorstore()
-    # 2.语义检索最相关的知识片段
-    documents = await KnowledgeService(vectorstore).retrieve(query)
-    if not documents:
-        return "知识库中未检索到相关内容。"
-
-    # 3.整理成带来源的文本返回给模型，便于回答时引用出处
-    parts: list[str] = []
-    for index, document in enumerate(documents, start=1):
-        source = document.metadata.get("source", "未知来源")
-        header = document.metadata.get("header_path") or ""
-        parts.append(f"【片段{index}】来源：{source} {header}\n{document.page_content}")
-    return "\n\n".join(parts)
 
 @tool
 async def get_products_candidate(
