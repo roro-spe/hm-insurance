@@ -1,0 +1,12 @@
+# Optional Milvus server-side DashScope credential for model reranking.
+# Copy this file to user.yaml and set your own API key when using external reranking.
+credential:
+  dashscope_apikey:
+    apikey: "replace-with-your-dashscope-api-key"
+
+function:
+  rerank:
+    model:
+      providers:
+        ali:
+          credential: dashscope_apikey

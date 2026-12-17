@@ -1,0 +1,44 @@
+# Local agent and IDE state
+.workbuddy/
+.trae/
+**/.idea/
+
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+agent-service/.env
+frontend/.env.local
+deploy/milvus/user.yaml
+
+# Python
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/venv/
+.pytest_cache/
+.coverage
+
+# JavaScript build and dependencies
+**/node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs and local tooling output
+*.log
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.tsbuildinfo
+
+# Local insurance documents and generated data
+agent-service/data/raw/*
+!agent-service/data/raw/kb/
+agent-service/data/raw/kb/*
+!agent-service/data/raw/kb/README.md
+agent-service/notes/data/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db

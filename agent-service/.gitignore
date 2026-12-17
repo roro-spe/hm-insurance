@@ -1,0 +1,20 @@
+# Python 字节码
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+.venv/
+venv/
+
+# IDE
+.idea/
+
+# 日志与测试缓存
+*.log
+.pytest_cache/
+.coverage
+
+# 知识库素材（条款 PDF 等大文件不入库，保留说明文件）
+data/docs/*
+!data/docs/README.md
